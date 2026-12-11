@@ -1,0 +1,20 @@
+name: CI health
+
+on:
+  schedule:
+    - cron: "23 6 * * *"
+  workflow_run: # zizmor: ignore[dangerous-triggers] runs no code from the triggering run
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  ci-health:
+    if: github.event_name == 'schedule' || github.event.workflow_run.event == 'push'
+    uses: unmango/ci/.github/workflows/ci-health.yml@755d205a856dd8a1a0b43c818a9e2b7ca21cd23f
+    permissions:
+      actions: read
+      issues: write
+      pull-requests: read
