@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "23 6 * * *"
   workflow_run: # zizmor: ignore[dangerous-triggers] runs no code from the triggering run
-    workflows: [CI]
+    workflows: ["Build, Test, and Publish"]
     types: [completed]
     branches: [main]
 
