@@ -17,7 +17,7 @@ By contributing, you agree that your contributions are licensed under the [MIT L
 
 ## Development setup
 
-You need the .NET SDK version pinned in [`global.json`](global.json), which is the dev shell's SDK from `flake.lock`.
+You need the .NET SDK version pinned in [`global.json`](global.json).
 Two optional environments come pre-configured:
 
 - **Dev container:** open the repository in VS Code or GitHub Codespaces.
