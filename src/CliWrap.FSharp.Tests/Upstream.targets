@@ -16,8 +16,9 @@
 	<Target Name="CheckUpstreamSource" BeforeTargets="_GenerateRestoreGraph;CollectPackageReferences;ResolveProjectReferences">
 		<Error Condition="!Exists('$(UpstreamVersionStamp)')"
 		       Text="The upstream CliWrap source is missing from $(UpstreamDir). Run 'make vendor' to copy it from the cliwrap flake input." />
-		<Error Condition="Exists('$(UpstreamVersionStamp)') And '$(UpstreamVersion)' != '$(WrappedCliWrapVersion)'"
-		       Text="The upstream CliWrap source in $(UpstreamDir) is $(UpstreamVersion), but the library wraps CliWrap $(WrappedCliWrapVersion). Set the cliwrap tag in flake.nix to $(WrappedCliWrapVersion) and run 'make vendor'." />
+		<!-- Upstream tags drop a zero patch: 3.12 is the 3.12.0 package. -->
+		<Error Condition="Exists('$(UpstreamVersionStamp)') And !$([MSBuild]::VersionEquals('$(UpstreamVersion)', '$(WrappedCliWrapVersion)'))"
+		       Text="The upstream CliWrap source in $(UpstreamDir) is $(UpstreamVersion), but the library wraps CliWrap $(WrappedCliWrapVersion). Set the cliwrap tag in flake.nix to CliWrap's tag for $(WrappedCliWrapVersion) and run 'make vendor'." />
 	</Target>
 
 </Project>

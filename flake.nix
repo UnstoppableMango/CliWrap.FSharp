@@ -6,7 +6,7 @@
     flake-parts.url = "github:hercules-ci/flake-parts";
     systems.url = "github:UnstoppableMango/nix-systems";
 
-    # Keep the tag equal to the CliWrap PackageReference in src/CliWrap.FSharp/CliWrap.FSharp.fsproj.
+    # Keep the tag on the CliWrap PackageReference's version in src/CliWrap.FSharp/CliWrap.FSharp.fsproj.
     cliwrap = {
       url = "github:Tyrrrz/CliWrap/3.10.5";
       flake = false;
@@ -69,6 +69,23 @@
           packages = {
             inherit cliwrapFsharp;
             default = cliwrapFsharp;
+          };
+
+          ci.fixup = {
+            runtimeInputs = [
+              dotnet
+              pkgs.gnumake
+              pkgs.jq
+            ];
+            steps = [
+              # Lock files pin the SDK's trimming and AOT packs, so CI must use this SDK.
+              "jq --tab --arg v ${pkgs.dotnetCorePackages.sdk_11_0.version} '.sdk.version = $v' global.json > global.json.new"
+              "mv global.json.new global.json"
+              "make vendor"
+              "dotnet restore --force-evaluate"
+              "dotnet restore .config/analyzers --force-evaluate"
+              "make deps"
+            ];
           };
 
           devShells.default = pkgs.mkShell {
