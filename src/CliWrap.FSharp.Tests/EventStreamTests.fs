@@ -113,11 +113,11 @@ let private exitedIn events =
 let private lines = 50
 
 let private generateArgs =
-    [ "generate text"; "--target"; "all"; "--lines"; $"%d{lines}" ]
+    [ "generate text"; "--target"; "both"; "--lines"; $"%d{lines}" ]
 
 let private sleepArgs = [ "sleep"; "00:00:20" ]
 let private nonAscii = "héllo wörld ✓"
-let private echoArgs = [ "echo"; nonAscii; "--target"; "all" ]
+let private echoArgs = [ "echo"; nonAscii; "--target"; "both" ]
 
 let private dummy (args: string list) =
     Command(Dummy.Program.FilePath).WithArguments(args)

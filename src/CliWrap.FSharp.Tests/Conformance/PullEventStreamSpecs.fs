@@ -11,7 +11,7 @@ open Conformance.Support
 
 let private generating (args: string list) =
     Cli.wrap Dummy.Program.FilePath
-    |> Cli.args ([ "generate text"; "--target"; "all" ] @ args)
+    |> Cli.args ([ "generate text"; "--target"; "both" ] @ args)
 
 let private sleeping () =
     Cli.wrap Dummy.Program.FilePath |> Cli.args [ "sleep"; "00:00:20" ]

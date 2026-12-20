@@ -293,7 +293,7 @@ let ``I can execute a command and pipe the stdout and stderr into separate strea
     use stdErr = new MemoryStream()
 
     let cmd =
-        dummy [ "generate binary"; "--target"; "all"; "--length"; "100000" ]
+        dummy [ "generate binary"; "--target"; "both"; "--length"; "100000" ]
         |> Cli.stdout (PipeTo.stream stdOut)
         |> Cli.stderr (PipeTo.stream stdErr)
 
@@ -309,7 +309,7 @@ let ``I can execute a command and pipe the stdout and stderr into string builder
     let stdErr = StringBuilder()
 
     let cmd =
-        dummy [ "echo"; "Hello world!"; "--target"; "all" ]
+        dummy [ "echo"; "Hello world!"; "--target"; "both" ]
         |> Cli.stdout (PipeTo.string stdOut)
         |> Cli.stderr (PipeTo.string stdErr)
 
@@ -320,7 +320,7 @@ let ``I can execute a command and pipe the stdout and stderr into string builder
 }
 
 let private allTextLines () =
-    dummy [ "generate text"; "--target"; "all"; "--lines"; "1000" ]
+    dummy [ "generate text"; "--target"; "both"; "--lines"; "1000" ]
 
 [<Fact(Timeout = 15000)>]
 let ``I can execute a command and pipe the stdout and stderr into separate async delegates`` () = task {
