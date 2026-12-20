@@ -153,7 +153,7 @@ let ``Should pipe stdout and stderr into a trailing pair of targets`` () = task 
     let stderr = StringBuilder()
 
     let cmd = pipeline {
-        dummy [ "echo"; "hello"; "--target"; "all" ]
+        dummy [ "echo"; "hello"; "--target"; "both" ]
         PipeTarget.ToStringBuilder(stdout), PipeTarget.ToStringBuilder(stderr)
     }
 

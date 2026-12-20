@@ -77,7 +77,7 @@ let ``I can execute a command with manually configured process settings`` () = t
 let ``I can execute a command and not hang on large stdout and stderr`` () = task {
     let cmd =
         Cli.wrap Dummy.Program.FilePath
-        |> Cli.args [ "generate binary"; "--target"; "all"; "--length"; "100000" ]
+        |> Cli.args [ "generate binary"; "--target"; "both"; "--length"; "100000" ]
 
     let! _ = cmd |> Cli.exec
     ()

@@ -1,8 +1,8 @@
 [
   {
     "pname": "CliWrap",
-    "version": "3.10.5",
-    "hash": "sha256-KWHRr9d8Kga6YNDCiU6T71B9dSFIgbzS51huxprHUsY="
+    "version": "3.12.0",
+    "hash": "sha256-j9EtRhky0PYTLzlTIg98P7Fm5c71VdqpdKByFpJagPc="
   },
   {
     "pname": "DotNet.ReproducibleBuilds",
@@ -31,8 +31,8 @@
   },
   {
     "pname": "Microsoft.Bcl.AsyncInterfaces",
-    "version": "10.0.8",
-    "hash": "sha256-x8HC64abrN9BmlnYBswEzHClDEWcHAnskeaMX9N8/QQ="
+    "version": "11.0.0",
+    "hash": "sha256-Cq03yKWsIR04mwPOYXECP5/wJxs1ey6c4HzAKN1HY6Y="
   },
   {
     "pname": "Microsoft.NETCore.Platforms",
@@ -66,13 +66,13 @@
   },
   {
     "pname": "System.CodeDom",
-    "version": "10.0.10",
-    "hash": "sha256-xmuoa7ejwrNsha6hXLm0zsagGrUsoCe8Dd+5xFiNWvI="
+    "version": "11.0.0",
+    "hash": "sha256-Oqcr725jr8O0v5vYJwgTy53mg4aJjsuvsE/4reuYXgE="
   },
   {
     "pname": "System.Management",
-    "version": "10.0.10",
-    "hash": "sha256-FAyMQ6ouxpt5/tdVv62lNp/3hiUbV8uAI4YoKMmj2oE="
+    "version": "11.0.0",
+    "hash": "sha256-ANd7cztJWPVr1Rsm1wMr2bVjbu/MCKeMGTpEC1oo3Ck="
   },
   {
     "pname": "System.Memory",

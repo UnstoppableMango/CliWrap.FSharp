@@ -35,7 +35,7 @@ let ``I can execute a command and get its stderr`` () = task {
 
 [<Fact(Timeout = 15000)>]
 let ``I can execute a command and get its stdout and stderr`` () = task {
-    let! result = echo "Hello stdout and stderr" "all" |> Cli.execBuffered
+    let! result = echo "Hello stdout and stderr" "both" |> Cli.execBuffered
 
     Assert.Equal("Hello stdout and stderr", result.StandardOutput.Trim())
     Assert.Equal("Hello stdout and stderr", result.StandardError.Trim())
@@ -52,7 +52,7 @@ let ``I can execute a command and use an implicit conversion to get its stdout``
 
 [<Fact(Timeout = 15000)>]
 let ``I can execute a command and use deconstruction to get its stdout and stderr`` () = task {
-    let! result = echo "Hello stdout and stderr" "all" |> Cli.execBuffered
+    let! result = echo "Hello stdout and stderr" "both" |> Cli.execBuffered
 
     let (CommandResult.Buffered(exitCode, stdout, stderr)) = result
 
@@ -65,7 +65,7 @@ let ``I can execute a command and use deconstruction to get its stdout and stder
 let ``I can execute a command and not hang on large stdout and stderr`` () = task {
     let cmd =
         Cli.wrap Dummy.Program.FilePath
-        |> Cli.args [ "generate text"; "--target"; "all"; "--length"; "100000" ]
+        |> Cli.args [ "generate text"; "--target"; "both"; "--length"; "100000" ]
 
     let! result = cmd |> Cli.execBuffered
 
