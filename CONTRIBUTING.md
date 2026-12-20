@@ -35,7 +35,9 @@ dotnet restore --locked-mode
 
 Dependencies are pinned in `packages.lock.json` files.
 Restore in locked mode, and commit lock file changes together with the `.fsproj` change that caused them.
+The lock files also pin the trimming and AOT packs that ship with the SDK, so another SDK patch fails a locked restore.
 Renovate opens dependency update PRs automatically.
+It can't restore without the upstream source, so `.github/workflows/renovate-fixup.yml` rewrites `global.json`, the lock files, `flake.lock`, and `deps.json` on its branches, running the steps in `flake.nix`'s `ci.fixup`.
 
 ## Build, test, and format
 
