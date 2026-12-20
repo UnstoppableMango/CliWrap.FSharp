@@ -8,7 +8,7 @@
 
     # Keep the tag on the CliWrap PackageReference's version in src/CliWrap.FSharp/CliWrap.FSharp.fsproj.
     cliwrap = {
-      url = "github:Tyrrrz/CliWrap/3.10.5";
+      url = "github:Tyrrrz/CliWrap/3.12";
       flake = false;
     };
 
