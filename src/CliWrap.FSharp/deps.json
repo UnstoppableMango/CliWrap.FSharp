@@ -21,8 +21,8 @@
   },
   {
     "pname": "fsharp-analyzers",
-    "version": "0.43.0",
-    "hash": "sha256-m8Vviu6cgYM6PJocm8mmmuVoDyj5CMwtrQCx5iucKUg="
+    "version": "0.43.1",
+    "hash": "sha256-EC/hjqIlXnnuKzluP3oqbZcLQJm/7qkYNrYaWw3snpk="
   },
   {
     "pname": "FSharp.Core",
