@@ -3,16 +3,16 @@
     "cliwrap": {
       "flake": false,
       "locked": {
-        "lastModified": 1787142666,
-        "narHash": "sha256-Nu4QVWwA9HUhOx50pILss5uZm/aUPMdGEMO9rmy/Fjg=",
+        "lastModified": 1796856950,
+        "narHash": "sha256-jX00ocmaFGfKd9rTGKeOxBmf03TCRZl2gyt0tkWO7RM=",
         "owner": "Tyrrrz",
         "repo": "CliWrap",
-        "rev": "45819e3bc44d9be4d778e91a0ec5cf6a5176de56",
+        "rev": "d248489423b8a600d7bac83668c82a9637fc95ee",
         "type": "github"
       },
       "original": {
         "owner": "Tyrrrz",
-        "ref": "3.10.5",
+        "ref": "3.12",
         "repo": "CliWrap",
         "type": "github"
       }
