@@ -7,6 +7,8 @@
 		<IsTestProject>true</IsTestProject>
 		<RootNamespace>UnMango.CliWrap.FSharp</RootNamespace>
 		<RunSettingsFilePath>$(MSBuildThisFileDirectory)coverage.runsettings</RunSettingsFilePath>
+		<!-- Upstream's Dummy references CliWrap as a project and we use the package, which NuGet can't lock. -->
+		<RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -29,7 +31,6 @@
 		<Compile Include="CommandBuilderTests.fs"/>
 		<Compile Include="PipeBuilderTests.fs" />
 		<Compile Include="EventStreamTests.fs" />
-		<None Include="packages.lock.json" />
 		<None Include="coverage.runsettings" />
 	</ItemGroup>
 
