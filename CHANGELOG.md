@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/UnstoppableMango/CliWrap.FSharp/compare/v0.2.0...v0.2.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update cliwrap ([#307](https://github.com/UnstoppableMango/CliWrap.FSharp/issues/307)) ([55b7bc7](https://github.com/UnstoppableMango/CliWrap.FSharp/commit/55b7bc7f047c133d75574a4a6459d7e9fb1692d2))
+
 ## [0.2.0](https://github.com/UnstoppableMango/CliWrap.FSharp/compare/v0.1.0...v0.2.0) (2026-11-22)
 
 
