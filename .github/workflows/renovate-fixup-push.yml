@@ -1,0 +1,22 @@
+name: Renovate fixup push
+
+on:
+  workflow_run: # zizmor: ignore[dangerous-triggers] runs no code from the triggering run
+    workflows: [Renovate fixup]
+    types: [completed]
+    branches: ["renovate/**"]
+
+permissions: {}
+
+jobs:
+  push:
+    uses: unmango/ci/.github/workflows/renovate-fixup-push.yml@44199e2a2aa70a291896f8f85b46b348cd6cee43
+    permissions:
+      actions: read
+      checks: read
+      contents: read
+      pull-requests: write
+    with:
+      client-id: ${{ vars.RENOVATE_FIXUP_APP_CLIENT_ID }}
+    secrets:
+      RENOVATE_FIXUP_APP_PRIVATE_KEY: ${{ secrets.RENOVATE_FIXUP_APP_PRIVATE_KEY }}

@@ -12,12 +12,6 @@ concurrency:
 
 jobs:
   fixup:
-    uses: unmango/ci/.github/workflows/renovate-fixup.yml@755d205a856dd8a1a0b43c818a9e2b7ca21cd23f
+    uses: unmango/ci/.github/workflows/renovate-fixup.yml@44199e2a2aa70a291896f8f85b46b348cd6cee43
     permissions:
-      checks: read
       contents: read
-      pull-requests: write
-    with:
-      client-id: ${{ vars.RENOVATE_FIXUP_APP_CLIENT_ID }}
-    secrets:
-      RENOVATE_FIXUP_APP_PRIVATE_KEY: ${{ secrets.RENOVATE_FIXUP_APP_PRIVATE_KEY }}
